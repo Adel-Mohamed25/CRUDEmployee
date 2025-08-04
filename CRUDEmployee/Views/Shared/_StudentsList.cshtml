@@ -1,0 +1,29 @@
+﻿@model IEnumerable<Student>
+
+<table class="table table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th><a asp-action="Index" asp-controller="Student" asp-route-sortBy="id">#</a></th>
+            <th><a asp-action="Index" asp-controller="Student" asp-route-sortBy="name">Full Name</a></th>
+            <th><a asp-action="Index" asp-controller="Student" asp-route-sortBy="age">Age</a></th>
+            <th>Department</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var s in Model)
+        {
+            <tr>
+                <td>@s.Id</td>
+                <td>@s.FullName</td>
+                <td>@s.Age</td>
+                <td>@s.Department?.Name</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@s.Id" class="btn btn-info btn-sm">Details</a>
+                    <a asp-action="Edit" asp-route-id="@s.Id" class="btn btn-warning btn-sm">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@s.Id" class="btn btn-danger btn-sm">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

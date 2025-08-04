@@ -1,0 +1,18 @@
+﻿@model Department 
+@{
+    ViewBag.Title = "Delete Department";
+    Layout = "_Layout";
+}
+
+<h2>Department Details</h2>
+<div class="mb-3">
+    <strong>ID:</strong> @Model.Id
+</div>
+<div class="mb-3">
+    <strong>Name:</strong> @Model.Name
+</div>
+<div class="mb-3">
+    <strong>Capacity:</strong> @Model.Capacity
+</div>
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Edit</a>
+<a asp-action="Index" class="btn btn-secondary">Back to List</a>

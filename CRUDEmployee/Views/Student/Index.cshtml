@@ -1,0 +1,48 @@
+﻿@model IEnumerable<Student>
+
+@{
+    ViewData["Title"] = "Students List";
+}
+
+<h2>Students</h2>
+<a asp-action="Create" class="btn btn-success">+ Add Student</a>
+<br />
+<br />
+<div class="mb-3">
+    <input type="text" id="inputSearch" class="form-control" placeholder="🔍 Search by name..." />
+</div>
+<div id="students">
+    <partial name="_StudentsList" model="Model" />
+</div>
+
+<nav>
+    <ul class="pagination justify-content-center">
+        @for (int i = 1; i <= (int)ViewBag.TotalPages; i++)
+        {
+            <li class="page-item @(i == (int)ViewBag.CurrentPage ? "active" : "")">
+                <a class="page-link" asp-action="Index" asp-route-page="@i">@i</a>
+            </li>
+        }
+    </ul>
+</nav>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $("#inputSearch").on("keyup", function () {
+                let name = $(this).val();
+                $.ajax({
+                    url: "/Student/SearchByName",
+                    type: "GET",
+                    data: { name: name },
+                    success: function (result) {
+                        $("#students").html(result);
+                    },
+                    error: function () {
+                        alert("Error fetching students!");
+                    }
+                });
+            });
+        });
+    </script>
+}

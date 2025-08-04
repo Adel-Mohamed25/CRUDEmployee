@@ -1,0 +1,37 @@
+﻿@model IEnumerable<Department>
+@{
+    ViewBag.Title = "Departments List";
+    Layout = "_Layout";
+}
+
+<h2>Departments</h2>
+<a asp-action="Create" class="btn btn-success">+ Create New Department</a>
+<br />
+<br />
+<div class="mb-3">
+    <input type="text" id="inputSearch" class="form-control" placeholder="🔍 Search by name..." />
+</div>
+<div id="departments">
+    <partial name="_DepartmentsList" model="Model" />
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $("#inputSearch").on("keyup", function () {
+                let name = $(this).val();
+                $.ajax({
+                    url: "/Department/SearchByName",
+                    type: "GET",
+                    data: { name: name },
+                    success: function (result) {
+                        $("#departments").html(result);
+                    },
+                    error: function () {
+                        alert("Error fetching students!");
+                    }
+                });
+            });
+        });
+    </script>
+}
